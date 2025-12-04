@@ -1,0 +1,44 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <link rel="stylesheet" href="style.css">
+    <title>Home</title>
+</head>
+
+<body>
+    <nav>
+        <a href="index.html">Home</a>
+        <a href="about.html">About My Project</a>
+        <a href="myactivities.html">My Activities</a>
+        <a href="minigame.html">Mini Game</a>
+    </nav>
+
+    <h1>Guess the Number!</h1>
+    <p>I’m thinking of a number between 1 and 10.</p>
+
+    <input type="number" id="guess" placeholder="Enter your guess">
+    <button onclick="checkGuess()">Guess</button>
+
+    <p id="result"></p>
+
+    <script>
+        const number = Math.floor(Math.random() * 10) + 1;
+
+        function checkGuess() {
+            const guess = parseInt(document.getElementById('guess').value);
+            const result = document.getElementById('result');
+
+            if (guess === number) {
+                result.textContent = " Correct! You guessed it!";
+            } else if (guess < number) {
+                result.textContent = "Too low! Try again.";
+            } else {
+                result.textContent = "Too high! Try again.";
+            }
+        }
+    </script>
+
+</body>
+</html>
